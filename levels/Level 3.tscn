@@ -1,0 +1,207 @@
+[gd_scene load_steps=12 format=3 uid="uid://btht2r763a17r"]
+
+[ext_resource type="PackedScene" uid="uid://bq02oyul4850w" path="res://assets/levels/Floor.glb" id="1_f5r4v"]
+[ext_resource type="Script" uid="uid://dxr8omrlcjd1" path="res://levels/level.gd" id="1_hqywl"]
+[ext_resource type="PackedScene" uid="uid://dfpod2x0vousc" path="res://assets/levels/house1.glb" id="2_bpa5r"]
+[ext_resource type="PackedScene" uid="uid://cst6n63o3xh3o" path="res://player/Player.tscn" id="3_0qpyh"]
+[ext_resource type="PackedScene" uid="uid://cdo0r2kb0mryl" path="res://assets/levels/barrel.glb" id="3_bpa5r"]
+[ext_resource type="PackedScene" uid="uid://db3xk5h6rirc3" path="res://assets/levels/wall.glb" id="4_1imbb"]
+[ext_resource type="PackedScene" uid="uid://bqd2ql2s33bvh" path="res://mobs/Mite.tscn" id="5_0qpyh"]
+[ext_resource type="PackedScene" uid="uid://dr5asb36spni8" path="res://levels/objects/lamp.tscn" id="5_5xrkn"]
+[ext_resource type="AudioStream" uid="uid://bcub8o07ddm4r" path="res://assets/music/Level Theme.mp3" id="8_iuvkj"]
+[ext_resource type="PackedScene" uid="uid://tm0770su31mq" path="res://levels/world_environment.tscn" id="9_hqywl"]
+[ext_resource type="PackedScene" uid="uid://cdfykhhb0mkq6" path="res://ui/overlay/Overlay.tscn" id="10_0h36w"]
+
+[node name="Level3" type="Node3D"]
+script = ExtResource("1_hqywl")
+next_level = "res://levels/Level 4.tscn"
+
+[node name="Floor" parent="." instance=ExtResource("1_f5r4v")]
+
+[node name="house1" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="house17" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 6)
+
+[node name="house2" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -7)
+
+[node name="house16" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -10, 0, -7)
+
+[node name="house18" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -20, 0, -7)
+
+[node name="house19" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -28.6691, 0, 2)
+
+[node name="house20" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -28.6691, 0, 12)
+
+[node name="house21" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -28.6691, 0, 22)
+
+[node name="house22" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -28.6691, 0, 32)
+
+[node name="house3" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 8.76227, 0, -7)
+
+[node name="house6" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 8.76227, 0, -17)
+
+[node name="house4" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 8.76227, 0, 6)
+
+[node name="house5" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 8.76227, 0, 16)
+
+[node name="house7" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, 20.7623, 0, 6)
+
+[node name="house8" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, 20.7623, 0, 16)
+
+[node name="house11" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, 20.7623, 0, 26)
+
+[node name="house12" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, 19.7718, 0, 34.7367)
+
+[node name="house13" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, 9.77181, 0, 34.7367)
+
+[node name="house14" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, -0.228193, 0, 34.7367)
+
+[node name="house15" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, -10.2282, 0, 34.7367)
+
+[node name="house23" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, -20.2282, 0, 34.7367)
+
+[node name="house9" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, 20.7623, 0, -7)
+
+[node name="house10" parent="Floor" instance=ExtResource("2_bpa5r")]
+transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, 20.7623, 0, -17)
+
+[node name="barrel" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0797, 0, -1.81335)
+
+[node name="barrel2" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0797, 0, -0.384317)
+
+[node name="barrel3" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0797, 0, 0.966349)
+
+[node name="barrel7" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.258, 0, -3.35391)
+
+[node name="barrel8" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.7207, 0, -3.35391)
+
+[node name="barrel9" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.4726, 0, -4.7804)
+
+[node name="barrel4" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2181, 0, 0.270221)
+
+[node name="barrel5" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2181, 0, -1.24306)
+
+[node name="barrel6" parent="Floor" instance=ExtResource("3_bpa5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5247, 2.026, 0.295124)
+
+[node name="wall" parent="Floor" instance=ExtResource("4_1imbb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.536, 0, -19.7734)
+
+[node name="Lamp" parent="Floor" instance=ExtResource("5_5xrkn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.42295, 0, 11.3784)
+
+[node name="Lamp2" parent="Floor" instance=ExtResource("5_5xrkn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4395, 0, 1.45438)
+
+[node name="Lamp3" parent="Floor" instance=ExtResource("5_5xrkn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.3496, 0, 29.36)
+
+[node name="Player" parent="." instance=ExtResource("3_0qpyh")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 1, 0)
+
+[node name="Mite" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9658, 0, 0)
+
+[node name="Mite2" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2781, 0, 8.73953)
+
+[node name="Mite4" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.803, 0, 8.73953)
+
+[node name="Mite6" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.803, 0, 11.3936)
+
+[node name="Mite10" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0093, 0, 11.3936)
+
+[node name="Mite11" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.00929, 0, 11.3936)
+
+[node name="Mite12" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.00929, 0, 11.3936)
+
+[node name="Mite13" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3386, 0, 14.5322)
+
+[node name="Mite14" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3386, 0, 14.5322)
+
+[node name="Mite15" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.3419, 0, 0.439283)
+
+[node name="Mite16" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5399, 0, 30.4393)
+
+[node name="Mite17" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5512, 0, 30.4393)
+
+[node name="Mite18" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5512, 0, 26.4393)
+
+[node name="Mite19" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5512, 0, 22.7209)
+
+[node name="Mite20" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0332, 0, 28.6436)
+
+[node name="Mite21" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36528, 0, 28.6436)
+
+[node name="Mite22" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.63, 0, 28.6436)
+
+[node name="Mite7" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.803, 0, 14.2502)
+
+[node name="Mite8" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.803, 0, 17.2502)
+
+[node name="Mite3" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2712, 0, -8.74698)
+
+[node name="Mite9" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2712, 0, -12.1036)
+
+[node name="Mite5" parent="." instance=ExtResource("5_0qpyh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1586, 0, -8.74698)
+
+[node name="LevelTheme" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("8_iuvkj")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("9_hqywl")]
+
+[node name="Overlay" parent="." instance=ExtResource("10_0h36w")]

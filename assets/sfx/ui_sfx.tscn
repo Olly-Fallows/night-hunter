@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bogv7rqvins4r"]
+
+[ext_resource type="AudioStream" uid="uid://bif8r820kc85f" path="res://assets/sfx/ui.mp3" id="1_322cm"]
+
+[node name="UiSfx" type="AudioStreamPlayer"]
+stream = ExtResource("1_322cm")
+bus = &"UI"

@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://bgxbbmtam3c0u"]
+
+[ext_resource type="Script" uid="uid://cswlugvebhvmy" path="res://vfx/spin_grow.gd" id="1_kj8il"]
+[ext_resource type="Script" uid="uid://ccq1ksmi30iyg" path="res://ui/to_scene.gd" id="2_qai5i"]
+[ext_resource type="Script" uid="uid://kysshu8a4o0b" path="res://ui/reload_scene.gd" id="2_uy7yg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kj8il"]
+font_size = 256
+
+[node name="Failed" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 138.0
+offset_right = 1017.0
+offset_bottom = 487.0
+pivot_offset = Vector2(421, 176)
+text = "FAILED"
+label_settings = SubResource("LabelSettings_kj8il")
+script = ExtResource("1_kj8il")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 523.0
+offset_right = 418.0
+offset_bottom = 578.0
+text = "Retry"
+script = ExtResource("2_uy7yg")
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 718.0
+offset_top = 523.0
+offset_right = 838.0
+offset_bottom = 578.0
+text = "Main Menu"
+script = ExtResource("2_qai5i")
+target = "res://ui/Main Menu.tscn"

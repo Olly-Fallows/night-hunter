@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpgovggnhmub3"]
+
+[ext_resource type="Script" uid="uid://cbixb3dqhcej6" path="res://player/splotion.gd" id="1_e6mjn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e6mjn"]
+radius = 4.0
+
+[node name="Splotion" type="Area3D"]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("1_e6mjn")
+metadata/_custom_type_script = "uid://udmajgp5q5we"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_e6mjn")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.243927, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.5
+omni_range = 10.0
+omni_attenuation = 0.25

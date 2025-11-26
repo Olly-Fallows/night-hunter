@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://vroax0dixdl5"]
+
+[ext_resource type="AudioStream" uid="uid://cncs5c0jo4cj7" path="res://assets/sfx/explosion.mp3" id="1_l3j1c"]
+[ext_resource type="Script" uid="uid://bx4760uy05aki" path="res://vfx/playsound.gd" id="2_v0bh7"]
+
+[node name="Boom" type="AudioStreamPlayer3D"]
+stream = ExtResource("1_l3j1c")
+bus = &"SFX"
+script = ExtResource("2_v0bh7")

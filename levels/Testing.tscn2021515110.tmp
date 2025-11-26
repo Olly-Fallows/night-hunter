@@ -1,0 +1,139 @@
+[gd_scene load_steps=10 format=3 uid="uid://cxuuxrcjxcep"]
+
+[ext_resource type="PackedScene" uid="uid://cst6n63o3xh3o" path="res://player/Player.tscn" id="1_xg8ig"]
+[ext_resource type="PackedScene" uid="uid://dfpod2x0vousc" path="res://assets/levels/house1.glb" id="2_33a8b"]
+[ext_resource type="PackedScene" uid="uid://dr5asb36spni8" path="res://levels/objects/lamp.tscn" id="3_naw44"]
+[ext_resource type="PackedScene" uid="uid://bqd2ql2s33bvh" path="res://mobs/Mite.tscn" id="4_wpbvo"]
+[ext_resource type="AudioStream" uid="uid://bcub8o07ddm4r" path="res://assets/music/Level Theme.mp3" id="5_4x75y"]
+[ext_resource type="PackedScene" uid="uid://bj3l4okk7l4w8" path="res://ui/overlay/Combo.tscn" id="6_i3pd5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_33a8b"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_naw44"]
+sky_material = SubResource("ProceduralSkyMaterial_33a8b")
+
+[sub_resource type="Environment" id="Environment_wpbvo"]
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_naw44")
+ambient_light_energy = 0.0
+tonemap_mode = 4
+glow_enabled = true
+glow_intensity = 1.0
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_depth_begin = 5.0
+fog_depth_end = 10.0
+volumetric_fog_density = 1.0
+
+[node name="Testing" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wpbvo")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.479222, 0)
+size = Vector3(60, 1, 60)
+
+[node name="Player" parent="." instance=ExtResource("1_xg8ig")]
+transform = Transform3D(-0.808761, 0, -0.588138, 0, 1, 0, 0.588138, 0, -0.808761, 0, 1.71121, 0)
+
+[node name="house1" parent="." instance=ExtResource("2_33a8b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.29679)
+
+[node name="house2" parent="." instance=ExtResource("2_33a8b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.67753, 0, -5.29679)
+
+[node name="house3" parent="." instance=ExtResource("2_33a8b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9198, 0, -5.29679)
+
+[node name="house4" parent="." instance=ExtResource("2_33a8b")]
+transform = Transform3D(-0.696489, 0, 0.717567, 0, 1, 0, -0.717567, 0, -0.696489, -16.7139, 0, 8.05602)
+
+[node name="house5" parent="." instance=ExtResource("2_33a8b")]
+transform = Transform3D(-0.696489, 0, 0.717567, 0, 1, 0, -0.717567, 0, -0.696489, -9.15813, 0, 15.8321)
+
+[node name="Lamp" parent="." instance=ExtResource("3_naw44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.16532, 0, -1.33929)
+
+[node name="Lamp2" parent="." instance=ExtResource("3_naw44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.16532, 0, 8.88909)
+
+[node name="Lamp3" parent="." instance=ExtResource("3_naw44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.41247, 0, 16.3807)
+
+[node name="Lamp4" parent="." instance=ExtResource("3_naw44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5635, 0, -1.16627)
+
+[node name="Mite" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.98805, 0, 13.4273)
+
+[node name="Mite2" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1293, 0, 13.4273)
+
+[node name="Mite3" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1293, 0, 18.5131)
+
+[node name="Mite4" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.36928, 0, 18.5131)
+
+[node name="Mite5" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6162, 0, 16.0166)
+
+[node name="Mite6" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7227, 0, 13.4273)
+
+[node name="Mite7" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.864, 0, 13.4273)
+
+[node name="Mite8" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.864, 0, 18.5131)
+
+[node name="Mite9" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.104, 0, 18.5131)
+
+[node name="Mite10" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.3508, 0, 16.0166)
+
+[node name="Mite11" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7227, 0, -9.00059)
+
+[node name="Mite12" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.864, 0, -9.00059)
+
+[node name="Mite13" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.864, 0, -3.91474)
+
+[node name="Mite14" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.104, 0, -3.91474)
+
+[node name="Mite15" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.3508, 0, -6.41133)
+
+[node name="Mite16" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7227, 0, 27.6253)
+
+[node name="Mite17" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.864, 0, 27.6253)
+
+[node name="Mite18" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.864, 0, 32.7112)
+
+[node name="Mite19" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.104, 0, 32.7112)
+
+[node name="Mite20" parent="." instance=ExtResource("4_wpbvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.3508, 0, 30.2146)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_4x75y")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="Combo" parent="." instance=ExtResource("6_i3pd5")]

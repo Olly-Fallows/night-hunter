@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://cidc0fujal0nb"]
+
+[ext_resource type="Script" uid="uid://qiv81e4du3r6" path="res://vfx/autoplay.gd" id="1_dcimq"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qa7jw"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 5.0
+linear_accel_max = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dcimq"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.564706)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_pub2f"]
+material = SubResource("StandardMaterial3D_dcimq")
+radius = 0.25
+height = 0.5
+
+[node name="Explosion" type="GPUParticles3D"]
+emitting = false
+amount = 100
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_qa7jw")
+draw_pass_1 = SubResource("SphereMesh_pub2f")
+script = ExtResource("1_dcimq")

@@ -1,0 +1,317 @@
+[gd_scene load_steps=5 format=3 uid="uid://vbwjdebhn0tc"]
+
+[ext_resource type="Script" uid="uid://bi3vuy0ymfyvn" path="res://ui/bus_volume.gd" id="1_cn1eo"]
+[ext_resource type="Script" uid="uid://ccq1ksmi30iyg" path="res://ui/to_scene.gd" id="2_38qdm"]
+[ext_resource type="Script" uid="uid://dyr26i41kqtgh" path="res://ui/rebind.gd" id="3_yv6k7"]
+[ext_resource type="AudioStream" uid="uid://nktoixrrcmic" path="res://assets/music/Main Theme.mp3" id="4_ljrl2"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 24.0
+offset_right = 136.0
+offset_bottom = 47.0
+text = "Master Volume"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 47.0
+offset_right = 136.0
+offset_bottom = 70.0
+text = "Music Volume"
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 70.0
+offset_right = 136.0
+offset_bottom = 93.0
+text = "UI Volume"
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 93.0
+offset_right = 136.0
+offset_bottom = 116.0
+text = "SFX Volume"
+
+[node name="Label5" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 131.0
+offset_right = 136.0
+offset_bottom = 154.0
+text = "Forwards"
+
+[node name="Label6" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 154.0
+offset_right = 136.0
+offset_bottom = 177.0
+text = "Backwards"
+
+[node name="Label7" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 177.0
+offset_right = 136.0
+offset_bottom = 200.0
+text = "Left	"
+
+[node name="Label8" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 200.0
+offset_right = 136.0
+offset_bottom = 223.0
+text = "Right"
+
+[node name="Label12" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 223.0
+offset_right = 136.0
+offset_bottom = 246.0
+text = "Sprint"
+
+[node name="Label9" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 272.0
+offset_right = 136.0
+offset_bottom = 295.0
+text = "Light Attack"
+
+[node name="Label10" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 295.0
+offset_right = 136.0
+offset_bottom = 318.0
+text = "Heavy Attack"
+
+[node name="Label11" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 318.0
+offset_right = 136.0
+offset_bottom = 341.0
+text = "Bomb"
+
+[node name="master" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 24.0
+offset_right = 445.0
+offset_bottom = 46.0
+focus_neighbor_bottom = NodePath("../music")
+max_value = 1.0
+step = 0.1
+script = ExtResource("1_cn1eo")
+focused = true
+bus = "Master"
+
+[node name="music" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 46.0
+offset_right = 445.0
+offset_bottom = 68.0
+focus_neighbor_top = NodePath("../master")
+focus_neighbor_bottom = NodePath("../ui")
+max_value = 1.0
+step = 0.1
+script = ExtResource("1_cn1eo")
+bus = "Music"
+
+[node name="ui" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 68.0
+offset_right = 445.0
+offset_bottom = 90.0
+focus_neighbor_top = NodePath("../music")
+focus_neighbor_bottom = NodePath("../sfx")
+max_value = 1.0
+step = 0.1
+script = ExtResource("1_cn1eo")
+bus = "UI"
+
+[node name="sfx" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 90.0
+offset_right = 445.0
+offset_bottom = 112.0
+max_value = 1.0
+step = 0.1
+script = ExtResource("1_cn1eo")
+bus = "SFX"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 574.0
+offset_right = 165.0
+offset_bottom = 627.0
+text = "Main Menu
+"
+script = ExtResource("2_38qdm")
+target = "res://ui/Main Menu.tscn"
+
+[node name="forward" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 131.0
+offset_right = 226.0
+offset_bottom = 154.0
+script = ExtResource("3_yv6k7")
+action = "forward"
+
+[node name="backward" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 154.0
+offset_right = 226.0
+offset_bottom = 177.0
+script = ExtResource("3_yv6k7")
+action = "backward"
+
+[node name="left" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 177.0
+offset_right = 226.0
+offset_bottom = 200.0
+script = ExtResource("3_yv6k7")
+action = "left"
+
+[node name="right" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 200.0
+offset_right = 226.0
+offset_bottom = 223.0
+script = ExtResource("3_yv6k7")
+action = "right"
+
+[node name="Label13" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 367.0
+offset_right = 136.0
+offset_bottom = 390.0
+text = "Look Up"
+
+[node name="Label14" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 390.0
+offset_right = 136.0
+offset_bottom = 413.0
+text = "Look Down"
+
+[node name="Label15" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 413.0
+offset_right = 136.0
+offset_bottom = 436.0
+text = "Look Left	"
+
+[node name="Label16" type="Label" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 436.0
+offset_right = 136.0
+offset_bottom = 459.0
+text = "Look Right"
+
+[node name="up" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 367.0
+offset_right = 226.0
+offset_bottom = 390.0
+script = ExtResource("3_yv6k7")
+action = "look_up"
+
+[node name="down" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 390.0
+offset_right = 226.0
+offset_bottom = 413.0
+script = ExtResource("3_yv6k7")
+action = "look_down"
+
+[node name="left2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 413.0
+offset_right = 226.0
+offset_bottom = 436.0
+script = ExtResource("3_yv6k7")
+action = "look_left"
+
+[node name="right2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 436.0
+offset_right = 226.0
+offset_bottom = 459.0
+script = ExtResource("3_yv6k7")
+action = "look_right"
+
+[node name="sprint" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 223.0
+offset_right = 226.0
+offset_bottom = 246.0
+script = ExtResource("3_yv6k7")
+action = "sprint"
+
+[node name="light_attack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 272.0
+offset_right = 226.0
+offset_bottom = 295.0
+script = ExtResource("3_yv6k7")
+action = "light_attack"
+
+[node name="heavy_attack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 295.0
+offset_right = 226.0
+offset_bottom = 318.0
+script = ExtResource("3_yv6k7")
+action = "heavy_attack"
+
+[node name="bomb" type="Button" parent="."]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 318.0
+offset_right = 226.0
+offset_bottom = 341.0
+script = ExtResource("3_yv6k7")
+action = "throw_bomb"
+
+[node name="MainTheme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ljrl2")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

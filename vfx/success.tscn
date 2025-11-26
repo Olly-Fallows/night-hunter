@@ -1,0 +1,114 @@
+[gd_scene load_steps=6 format=3 uid="uid://daud0o45a1imb"]
+
+[ext_resource type="Script" uid="uid://cbj8e8gx46ba2" path="res://vfx/success.gd" id="1_kpoti"]
+[ext_resource type="Script" uid="uid://ccq1ksmi30iyg" path="res://ui/to_scene.gd" id="2_6y1ky"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6hoir"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_kpoti"]
+font_size = 80
+
+[sub_resource type="LabelSettings" id="LabelSettings_6y1ky"]
+font_size = 200
+
+[node name="Success" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kpoti")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 85.0
+offset_right = 688.0
+offset_bottom = 173.0
+text = "Time Taken      : "
+label_settings = SubResource("LabelSettings_6hoir")
+
+[node name="damage_taken" type="Label" parent="."]
+layout_mode = 0
+offset_left = 772.0
+offset_top = 173.0
+offset_right = 1264.0
+offset_bottom = 261.0
+label_settings = SubResource("LabelSettings_6hoir")
+
+[node name="time_taken" type="Label" parent="."]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 85.0
+offset_right = 1262.0
+offset_bottom = 173.0
+label_settings = SubResource("LabelSettings_6hoir")
+
+[node name="max_combo" type="Label" parent="."]
+layout_mode = 0
+offset_left = 772.0
+offset_top = 261.0
+offset_right = 1264.0
+offset_bottom = 349.0
+label_settings = SubResource("LabelSettings_6hoir")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 173.0
+offset_right = 690.0
+offset_bottom = 261.0
+text = "Damage Taken: "
+label_settings = SubResource("LabelSettings_6hoir")
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 261.0
+offset_right = 690.0
+offset_bottom = 349.0
+text = "Max Combo     : "
+label_settings = SubResource("LabelSettings_6hoir")
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 395.0
+offset_right = 684.0
+offset_bottom = 505.0
+text = "Grade:"
+label_settings = SubResource("LabelSettings_kpoti")
+
+[node name="grade" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 679.0
+offset_top = 341.0
+offset_right = 954.0
+offset_bottom = 614.0
+rotation = 0.261799
+label_settings = SubResource("LabelSettings_6y1ky")
+
+[node name="next_level" type="Button" parent="."]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 543.0
+offset_right = 358.0
+offset_bottom = 596.0
+text = "Next Level"
+script = ExtResource("2_6y1ky")
+focused = true
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 772.0
+offset_top = 543.0
+offset_right = 899.0
+offset_bottom = 596.0
+text = "Main Menu"
+script = ExtResource("2_6y1ky")
+target = "res://ui/Main Menu.tscn"

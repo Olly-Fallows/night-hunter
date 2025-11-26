@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://bqd2ql2s33bvh"]
+
+[ext_resource type="PackedScene" uid="uid://da2mj110scevb" path="res://assets/mobs/mite.glb" id="1_u4qd7"]
+[ext_resource type="Script" uid="uid://3iscjjqb3qsk" path="res://mobs/mite.gd" id="1_wc476"]
+[ext_resource type="AnimationLibrary" uid="uid://b2vxywugtdsta" path="res://assets/mobs/mite-animation.glb" id="2_rjbh3"]
+[ext_resource type="Script" uid="uid://by32y8pfkc026" path="res://scripts/Health.gd" id="4_2m5s8"]
+[ext_resource type="Script" uid="uid://ctil3rluty22v" path="res://scripts/Hurtbox.gd" id="5_wp3g3"]
+[ext_resource type="Script" uid="uid://udmajgp5q5we" path="res://scripts/Hitbox.gd" id="6_n2hec"]
+[ext_resource type="AudioStream" uid="uid://g8hr01hl885n" path="res://assets/sfx/spider.mp3" id="7_hv01m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rjbh3"]
+height = 0.996338
+radius = 0.709961
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n2hec"]
+height = 1.875
+radius = 1.25684
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n2hec"]
+height = 1.50182
+
+[node name="Mite" type="CharacterBody3D" groups=["mob"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_wc476")
+
+[node name="mite" parent="." instance=ExtResource("1_u4qd7")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.5, 0)
+
+[node name="Skeleton3D" parent="mite/Armature" index="0"]
+bones/2/rotation = Quaternion(-0.19545, 0.000660264, -0.000884973, 0.980713)
+bones/5/rotation = Quaternion(-0.150815, 0.121956, -0.188283, 0.962773)
+bones/10/rotation = Quaternion(0.186838, 0.00446655, 0.00146883, 0.98238)
+bones/13/rotation = Quaternion(0.169663, -0.130514, -0.198927, 0.956352)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="mite"]
+libraries = {
+&"mite-animation": ExtResource("2_rjbh3")
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.501831, 0)
+shape = SubResource("CylinderShape3D_rjbh3")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_2m5s8")
+max_health = 3.0
+metadata/_custom_type_script = "uid://by32y8pfkc026"
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("5_wp3g3")
+metadata/_custom_type_script = "uid://ctil3rluty22v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9375, 0)
+shape = SubResource("CylinderShape3D_n2hec")
+
+[node name="Hitbox" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("6_n2hec")
+metadata/_custom_type_script = "uid://udmajgp5q5we"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.506739, -1)
+shape = SubResource("CapsuleShape3D_n2hec")
+disabled = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("7_hv01m")
+autoplay = true
+bus = &"SFX"
+parameters/looping = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[editable path="mite"]

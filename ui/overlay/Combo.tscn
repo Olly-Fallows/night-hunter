@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bj3l4okk7l4w8"]
+
+[ext_resource type="Script" uid="uid://us441wxp6qxr" path="res://ui/overlay/combo_counter.gd" id="1_j1e4y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n1id1"]
+font_size = 46
+font_color = Color(0.2, 1, 0.262745, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_j1e4y"]
+font_color = Color(0.2, 1, 0.262745, 1)
+
+[node name="Label" type="Label"]
+offset_left = -14.0
+offset_top = -17.0
+offset_right = 52.0
+offset_bottom = 47.0
+text = "0"
+label_settings = SubResource("LabelSettings_n1id1")
+script = ExtResource("1_j1e4y")
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = -17.0
+offset_top = -14.0
+offset_right = 44.0
+offset_bottom = 9.0
+text = "COMBO"
+label_settings = SubResource("LabelSettings_j1e4y")

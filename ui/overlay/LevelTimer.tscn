@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://drt3hyhilo15r"]
+
+[ext_resource type="Script" uid="uid://ik8a638wqaht" path="res://ui/overlay/Countdown.gd" id="1_scrx7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_t56yo"]
+font_size = 32
+font_color = Color(0.196078, 1, 0.243137, 1)
+
+[node name="LevelTimer" type="Label"]
+offset_left = -88.0
+offset_top = -47.0
+offset_right = 85.0
+offset_bottom = 46.0
+label_settings = SubResource("LabelSettings_t56yo")
+horizontal_alignment = 1
+script = ExtResource("1_scrx7")
+
+[node name="Timer" type="Timer" parent="."]
+process_callback = 0
+autostart = true

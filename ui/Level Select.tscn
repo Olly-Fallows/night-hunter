@@ -1,0 +1,91 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpw374ibjgx5w"]
+
+[ext_resource type="Script" uid="uid://ccq1ksmi30iyg" path="res://ui/to_scene.gd" id="1_5s3si"]
+[ext_resource type="AudioStream" uid="uid://nktoixrrcmic" path="res://assets/music/Main Theme.mp3" id="2_t1ohs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_t1ohs"]
+font_size = 24
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 282.0
+offset_right = 159.0
+offset_bottom = 331.0
+focus_neighbor_bottom = NodePath("../Button2")
+text = "Level 1"
+script = ExtResource("1_5s3si")
+target = "res://levels/Level 1.tscn"
+focused = true
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 347.0
+offset_right = 159.0
+offset_bottom = 396.0
+focus_neighbor_top = NodePath("../Button")
+focus_neighbor_bottom = NodePath("../Button3")
+text = "Level 2"
+script = ExtResource("1_5s3si")
+target = "res://levels/Level 2.tscn"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 412.0
+offset_right = 159.0
+offset_bottom = 461.0
+focus_neighbor_top = NodePath("../Button2")
+focus_neighbor_bottom = NodePath("../Button4")
+text = "Level 3"
+script = ExtResource("1_5s3si")
+target = "res://levels/Level 3.tscn"
+
+[node name="Button4" type="Button" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 474.0
+offset_right = 159.0
+offset_bottom = 523.0
+focus_neighbor_top = NodePath("../Button3")
+text = "Level 4"
+script = ExtResource("1_5s3si")
+target = "res://levels/Level 4.tscn"
+
+[node name="Button5" type="Button" parent="."]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 574.0
+offset_right = 159.0
+offset_bottom = 625.0
+text = "Main Menu
+"
+script = ExtResource("1_5s3si")
+target = "res://ui/Main Menu.tscn"
+
+[node name="MainTheme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_t1ohs")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 633.0
+offset_top = 31.0
+offset_right = 1243.0
+offset_bottom = 176.0
+text = "Objective: 
+
+Kill all the night creatures before dawn,
+ to keep them unseen from the civilians"
+label_settings = SubResource("LabelSettings_t1ohs")

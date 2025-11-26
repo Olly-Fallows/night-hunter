@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://r17vvbk8ymlp"]
+
+[ext_resource type="Script" uid="uid://c0ckuddj1o71j" path="res://player/bomb.gd" id="1_11jk0"]
+[ext_resource type="PackedScene" uid="uid://04lgpw1dx2ou" path="res://assets/player/Bomb.glb" id="1_vpyvq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vpyvq"]
+radius = 0.217546
+
+[node name="Bomb" type="RigidBody3D"]
+collision_layer = 0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_11jk0")
+
+[node name="Bomb" parent="." instance=ExtResource("1_vpyvq")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_vpyvq")
